@@ -16,7 +16,52 @@ To see more parameter about processes:
 </code></pre>
 
 To deliver statistics, using "sar":
-<pre><code>sar -B 1 10 | less
+<pre><code>sar -B 1 10 | less</code></pre>
 Here "%vmeff"
 Calculated  as pgsteal / pgscan, this is a metric of the efficiency of page reclaim. If it is near 100% then almost every coming off the tail of the inactive list is being reaped. If it gets too low (e.g. less than 30%) then  the  virtual memory  is  having some difficulty.  This field is displayed as zero if no pages have been scanned during the interval of time.
+
+### Time command
+Use the /usr/bin/time command (do not use shell built-in time command) to run programs and summarize system resource usage include page faults. First, find out path to real time command:
+<pre><code> [wenwt@master ~]$ type -a time
+time is a shell keyword
+time is /usr/bin/time
+[wenwt@master ~]$ /usr/bin/time  -v ls /etc/resolv.conf 
+/etc/resolv.conf
+	Command being timed: "ls /etc/resolv.conf"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 988
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 308
+	Voluntary context switches: 1
+	Involuntary context switches: 1
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+</code></pre>
+
+To analyze the major faults, we run command "/usr/bin/time -v xclock" 2 times,for the first time, the ouput snippets is showed here:
+     [carl@teem ~]$ /usr/bin/time -v xclock
+     Major (requiring I/O) page faults: 12
+     Minor (reclaiming a frame) page faults: 453
+
+For the latter try:
+    Major (requiring I/O) page faults: 0
+    Minor (reclaiming a frame) page faults: 453
+
+
+Some useful links:
+1. [context switch](http://www.linfo.org/context_switch.html)
 
