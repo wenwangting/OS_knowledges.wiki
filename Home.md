@@ -53,14 +53,16 @@ time is /usr/bin/time
 </code></pre>
 
 To analyze the major faults, we run command "/usr/bin/time -v xclock" 2 times,for the first time, the ouput snippets is showed here:
+<pre><code>
      [carl@teem ~]$ /usr/bin/time -v xclock
      Major (requiring I/O) page faults: 12
      Minor (reclaiming a frame) page faults: 453
-
+</code></pre>
 For the latter try:
+<pre><code>
     Major (requiring I/O) page faults: 0
     Minor (reclaiming a frame) page faults: 453
-
+</code></pre>
 
 Some useful links:
 1. [context switch](http://www.linfo.org/context_switch.html)
