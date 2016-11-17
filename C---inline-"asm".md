@@ -1,0 +1,1 @@
+1. [Inline assembly in C++](http://blog.csdn.net/slvher/article/details/8864996)
